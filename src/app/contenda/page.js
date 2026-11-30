@@ -3,11 +3,11 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUp, ArrowDown, Check, Send, Sparkles, MapPin } from "lucide-react";
-import ContendaTitle from "./ConflitaleTitle";
+import ContendaTitle from "./ContendaTitle";
 
 const MAX_GUESSES = 6;
 
-function todayKeyConflitale() {
+function todayKeyContenda() {
   const now = new Date();
   const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Sao_Paulo",
@@ -40,7 +40,7 @@ export default function Contenda() {
       const data = await res.json();
       setConflict(data);
 
-      const saved = localStorage.getItem(todayKeyConflitale());
+      const saved = localStorage.getItem(todayKeyContenda());
       if (saved) {
         const parsed = JSON.parse(saved);
         setGuesses(parsed.guesses);
@@ -54,7 +54,7 @@ export default function Contenda() {
   useEffect(() => {
     if (guesses.length === 0) return;
     localStorage.setItem(
-      todayKeyConflitale(),
+      todayKeyContenda(),
       JSON.stringify({ guesses, gameOver, message }),
     );
   }, [guesses, gameOver, message]);
