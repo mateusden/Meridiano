@@ -172,3 +172,10 @@ export default function HubHome() {
     </div>
   );
 }
+
+export const metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    url: "/",
+  },
+};
