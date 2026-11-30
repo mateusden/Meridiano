@@ -1,6 +1,6 @@
 "use client";
 
-import IdiomaleTitle from "./IdiomaleTitle";
+import FonemaTitle from "./IdiomaleTitle";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X, ArrowUp, ArrowDown, Equal, Send, Sparkles } from "lucide-react";
@@ -19,7 +19,7 @@ function todayKeyIdiomale() {
   return `idiomale-${formatter.format(now)}`;
 }
 
-export default function Idiomale() {
+export default function Fonema() {
   const [phrase, setPhrase] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
   const [current, setCurrent] = useState("");
@@ -30,7 +30,7 @@ export default function Idiomale() {
 
   useEffect(() => {
     async function loadPhrase() {
-      const res = await fetch("/idiomale/api/phrase-info");
+      const res = await fetch("/fonema/api/phrase-info");
       const data = await res.json();
       setPhrase(data.phrase);
 
@@ -63,7 +63,7 @@ export default function Idiomale() {
     if (gameOver || !current.trim() || loading) return;
 
     setLoading(true);
-    const res = await fetch("/idiomale/api/guess", {
+    const res = await fetch("/fonema/api/guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guess: current.trim() }),
@@ -86,7 +86,7 @@ export default function Idiomale() {
       setMessage(`Mandou bem! Era ${data.revealedSecret}.`);
     } else if (newGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
-      const revealRes = await fetch("/idiomale/api/reveal");
+      const revealRes = await fetch("/fonema/api/reveal");
       const revealData = await revealRes.json();
       setMessage(`Não foi dessa vez. Era ${revealData.secret}.`);
     }
@@ -130,7 +130,7 @@ export default function Idiomale() {
         {/* Card Principal Bege Neobrutalista */}
         <div className="w-full bg-[#f6f0e8] border-4 border-slate-950 rounded-3xl p-5 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] flex flex-col items-center gap-6 text-slate-950">
           
-          <IdiomaleTitle />
+          <FonemaTitle />
           <p className="text-slate-800 font-bold text-sm text-center -mt-2">
             Em qual país esta frase é falada?
           </p>
@@ -266,7 +266,7 @@ export default function Idiomale() {
 
       {/* Footer */}
       <footer className="pt-6 text-center text-slate-500 text-xs">
-        Meridiano Idiomale · Desafio Diário
+        Meridiano Fonema · Desafio Diário
       </footer>
 
     </div>
