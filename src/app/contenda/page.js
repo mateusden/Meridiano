@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUp, ArrowDown, Check, Send, Sparkles, MapPin } from "lucide-react";
-import ConflitaleTitle from "./ConflitaleTitle";
+import ContendaTitle from "./ConflitaleTitle";
 
 const MAX_GUESSES = 6;
 
@@ -26,7 +26,7 @@ const PROXIMITY_STYLE = {
   "muito longe": "bg-slate-300 text-slate-500 border-2 border-slate-950 shadow-[1.5px_1.5px_0px_0px_#000]",
 };
 
-export default function Conflitale() {
+export default function Contenda() {
   const [conflict, setConflict] = useState(null);
   const [current, setCurrent] = useState("");
   const [guesses, setGuesses] = useState([]);
@@ -36,7 +36,7 @@ export default function Conflitale() {
 
   useEffect(() => {
     async function loadConflict() {
-      const res = await fetch("/conflitale/api/conflict-info");
+      const res = await fetch("/contenda/api/conflict-info");
       const data = await res.json();
       setConflict(data);
 
@@ -68,7 +68,7 @@ export default function Conflitale() {
     if (gameOver || !current.trim() || loading) return;
 
     setLoading(true);
-    const res = await fetch("/conflitale/api/guess", {
+    const res = await fetch("/contenda/api/guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guess: current.trim() }),
@@ -91,7 +91,7 @@ export default function Conflitale() {
       setMessage(`Acertou em cheio! Foi em ${formatYear(data.revealedYear)}.`);
     } else if (newGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
-      const revealRes = await fetch("/conflitale/api/reveal");
+      const revealRes = await fetch("/contenda/api/reveal");
       const revealData = await revealRes.json();
       setMessage(`Não foi dessa vez. Foi em ${formatYear(revealData.year)}.`);
     }
@@ -135,7 +135,7 @@ export default function Conflitale() {
         {/* Card Principal Bege Neobrutalista */}
         <div className="w-full bg-[#f6f0e8] border-4 border-slate-950 rounded-3xl p-5 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] flex flex-col items-center gap-6 text-slate-950">
           
-          <ConflitaleTitle />
+          <ContendaTitle />
           <p className="text-slate-800 font-bold text-sm text-center -mt-2">
             Em que ano teve início este conflito histórico?
           </p>
@@ -238,7 +238,7 @@ export default function Conflitale() {
 
       {/* Footer */}
       <footer className="pt-6 text-center text-slate-500 text-xs">
-        Meridiano Conflitale · Desafio Diário
+        Meridiano Contenda · Desafio Diário
       </footer>
 
     </div>
