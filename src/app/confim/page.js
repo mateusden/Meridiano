@@ -3,12 +3,12 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X, Send, Sparkles } from "lucide-react";
-import ConfimTitle from "./VizinhaleTitle";
+import ConfimTitle from "./ConfimTitle";
 import { VIZINHALE_DATA } from "./data";
 
 const MAX_GUESSES = 6;
 
-function todayKeyVizinhale() {
+function todayKeyConfim() {
   const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Sao_Paulo",
     year: "numeric",
@@ -36,7 +36,7 @@ export default function Confim() {
       const data = await res.json();
       setNeighbors(data.neighbors);
 
-      const saved = localStorage.getItem(todayKeyVizinhale());
+      const saved = localStorage.getItem(todayKeyConfim());
       if (saved) {
         const parsed = JSON.parse(saved);
         setGuesses(parsed.guesses);
@@ -50,7 +50,7 @@ export default function Confim() {
   useEffect(() => {
     if (guesses.length === 0) return;
     localStorage.setItem(
-      todayKeyVizinhale(),
+      todayKeyConfim(),
       JSON.stringify({ guesses, gameOver, message }),
     );
   }, [guesses, gameOver, message]);
