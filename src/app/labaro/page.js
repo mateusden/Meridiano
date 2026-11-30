@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import LabaroTitle from "./BandeiraleTitle";
+import LabaroTitle from "./LabaroTitle";
 import { FLAGS_DATA } from "./data";
 import {
   ArrowLeft,
@@ -17,7 +17,7 @@ import {
 
 const MAX_GUESSES = 6;
 
-function todayKeyBandeirale() {
+function todayKeyLabaro() {
   const now = new Date();
   const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Sao_Paulo",
@@ -45,7 +45,7 @@ export default function Labaro() {
       setFlagFile(data.flagFile);
       setRegion(data.region);
 
-      const saved = localStorage.getItem(todayKeyBandeirale());
+      const saved = localStorage.getItem(todayKeyLabaro());
       if (saved) {
         const parsed = JSON.parse(saved);
         setGuesses(parsed.guesses);
@@ -59,7 +59,7 @@ export default function Labaro() {
   useEffect(() => {
     if (guesses.length === 0) return;
     localStorage.setItem(
-      todayKeyBandeirale(),
+      todayKeyLabaro(),
       JSON.stringify({ guesses, gameOver, message }),
     );
   }, [guesses, gameOver, message]);
