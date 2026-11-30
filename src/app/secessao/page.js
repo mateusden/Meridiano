@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X, ArrowUp, ArrowDown, Send, Globe2 } from "lucide-react";
-import SecessaoTitle from "./IndependencialeTitle";
+import SecessaoTitle from "./SecessaoTitle";
 import { COUNTRIES_DATA } from "./data";
 
 const MAX_GUESSES = 6;
