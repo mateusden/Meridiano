@@ -2,8 +2,8 @@ import { Earth, Languages, Swords, Flag, Map as MapIcon, Landmark } from "lucide
 
 export const GAMES_INFO = [
   {
-    slug: "globale",
-    name: "Globale",
+    slug: "toponimo",
+    name: "Topônimo",
     tagline: "Geografia",
     icon: Earth,
     cardBg: "bg-sky-200 hover:bg-sky-300",
@@ -21,8 +21,8 @@ export const GAMES_INFO = [
     ],
   },
   {
-    slug: "idiomale",
-    name: "Idiomale",
+    slug: "fonema",
+    name: "Fonema",
     tagline: "Idiomas",
     icon: Languages,
     cardBg: "bg-emerald-200 hover:bg-emerald-300",
@@ -39,8 +39,8 @@ export const GAMES_INFO = [
     ],
   },
   {
-    slug: "conflitale",
-    name: "Conflitale",
+    slug: "contenda",
+    name: "Contenda",
     tagline: "História",
     icon: Swords,
     cardBg: "bg-rose-200 hover:bg-rose-300",
@@ -60,8 +60,8 @@ export const GAMES_INFO = [
     ],
   },
   {
-    slug: "bandeirale",
-    name: "Bandeirale",
+    slug: "labaro",
+    name: "Lábaro",
     tagline: "Bandeiras",
     icon: Flag,
     cardBg: "bg-amber-200 hover:bg-amber-300",
@@ -78,8 +78,8 @@ export const GAMES_INFO = [
     ],
   },
   {
-    slug: "vizinhale",
-    name: "Vizinhale",
+    slug: "confim",
+    name: "Confim",
     tagline: "Fronteiras",
     icon: MapIcon,
     cardBg: "bg-violet-200 hover:bg-violet-300",
@@ -97,8 +97,8 @@ export const GAMES_INFO = [
     ],
   },
   {
-    slug: "independenciale",
-    name: "Independênciale",
+    slug: "secessao",
+    name: "Secessão",
     tagline: "História",
     icon: Landmark,
     cardBg: "bg-red-200 hover:bg-red-300",
