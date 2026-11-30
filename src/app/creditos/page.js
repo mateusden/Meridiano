@@ -291,7 +291,7 @@ export default function Creditos() {
           Créditos das bandeiras
         </h1>
         <p className="text-slate-800 font-medium mb-8 leading-relaxed text-sm sm:text-base">
-          As bandeiras do Bandeirale vêm do{" "}
+          As bandeiras do Lábaro vêm do{" "}
           <a
             href="https://commons.wikimedia.org"
             target="_blank"
