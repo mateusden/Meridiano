@@ -1,6 +1,6 @@
 export default function sitemap() {
   const base = "https://globale-nine.vercel.app";
-  const paths = ["", "/globale", "/idiomale", "/conflitale", "/bandeirale", "/sobre", "/independenciale", "/vizinhale", "/como-jogar"];
+  const paths = ["", "/toponimo", "/fonema", "/contenda", "/labaro", "/sobre", "/secessao", "/confim", "/como-jogar"];
 
   return paths.map((p) => ({
     url: base + p,
