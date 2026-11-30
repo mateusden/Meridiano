@@ -12,8 +12,8 @@ import {
 
 const GAMES = [
   {
-    slug: "globale",
-    name: "Globale",
+    slug: "toponimo",
+    name: "Topônimo",
     tagline: "Geografia",
     description: "Adivinhe o país do dia, letra por letra.",
     icon: Earth,
@@ -22,8 +22,8 @@ const GAMES = [
     available: true,
   },
   {
-    slug: "idiomale",
-    name: "Idiomale",
+    slug: "fonema",
+    name: "Fonema",
     tagline: "Idiomas",
     description: "Adivinhe o país pelo idioma da frase.",
     icon: Languages,
@@ -32,8 +32,8 @@ const GAMES = [
     available: true,
   },
   {
-    slug: "conflitale",
-    name: "Conflitale",
+    slug: "contenda",
+    name: "Contenda",
     tagline: "História",
     description: "Adivinhe o ano de início de um conflito histórico.",
     icon: Swords,
@@ -42,8 +42,8 @@ const GAMES = [
     available: true,
   },
   {
-    slug: "bandeirale",
-    name: "Bandeirale",
+    slug: "labaro",
+    name: "Lábaro",
     tagline: "Bandeiras",
     description: "Adivinhe o país pela bandeira histórica.",
     icon: Flag,
@@ -52,8 +52,8 @@ const GAMES = [
     available: true,
   },
   {
-    slug: "independenciale",
-    name: "Independênciale",
+    slug: "secessao",
+    name: "Secessão",
     tagline: "História",
     description: "Adivinhe o país pelo ano de sua independência ou vice-versa.",
     icon: Scroll,
@@ -63,8 +63,8 @@ const GAMES = [
     available: true,
   },
   {
-    slug: "vizinhale",
-    name: "Vizinhale",
+    slug: "confim",
+    name: "Confim",
     tagline: "Fronteiras",
     description: "Descubra o país pela lista de vizinhos.",
     icon: Map,
