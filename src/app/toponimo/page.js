@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Send, Sparkles } from "lucide-react";
 import { todayKey } from "./utils";
-import ToponimoTitle from "./GlobaleTitle";
+import ToponimoTitle from "./ToponimoTitle";
 import Keyboard from "./keyboard";
 
 const MAX_GUESSES = 6;
