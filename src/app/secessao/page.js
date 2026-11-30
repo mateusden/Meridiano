@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X, ArrowUp, ArrowDown, Send, Globe2 } from "lucide-react";
-import IndependencialeTitle from "./IndependencialeTitle";
+import SecessaoTitle from "./IndependencialeTitle";
 import { COUNTRIES_DATA } from "./data";
 
 const MAX_GUESSES = 6;
@@ -19,7 +19,7 @@ function todayKey(mode) {
   return `independenciale-${mode}-${formatter.format(now)}`;
 }
 
-export default function Independenciale() {
+export default function Secessao() {
   const [mode, setMode] = useState("year"); // "year" ou "country"
 
   return (
@@ -45,7 +45,7 @@ export default function Independenciale() {
         {/* Card Principal Bege Neobrutalista */}
         <div className="w-full bg-[#f6f0e8] border-4 border-slate-950 rounded-3xl p-5 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] flex flex-col items-center gap-6 text-slate-950">
           
-          <IndependencialeTitle />
+          <SecessaoTitle />
 
           {/* Seletor de Modos */}
           <div className="flex gap-2 bg-slate-200 border-2 border-slate-950 rounded-2xl p-1.5 shadow-[2px_2px_0px_0px_#000] w-full max-w-xs justify-center">
@@ -96,7 +96,7 @@ function YearMode() {
 
   useEffect(() => {
     async function load() {
-      const res = await fetch("/independenciale/api/mode1-info");
+      const res = await fetch("/secessao/api/mode1-info");
       const data = await res.json();
       setCountry(data.country);
       setContinent(data.continent);
@@ -123,7 +123,7 @@ function YearMode() {
   const submitGuess = useCallback(async () => {
     if (gameOver || !current.trim() || loading) return;
     setLoading(true);
-    const res = await fetch("/independenciale/api/mode1-guess", {
+    const res = await fetch("/secessao/api/mode1-guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guess: current.trim() }),
@@ -146,7 +146,7 @@ function YearMode() {
       setMessage(`Isso! Foi em ${data.revealedYear}.`);
     } else if (newGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
-      const revealRes = await fetch("/independenciale/api/revea?mode=year");
+      const revealRes = await fetch("/secessao/api/reveal?mode=year");
       const revealData = await revealRes.json();
       setMessage(`Não foi dessa vez. Foi em ${revealData.year}.`);
     }
@@ -265,7 +265,7 @@ function CountryMode() {
 
   useEffect(() => {
     async function load() {
-      const res = await fetch("/independenciale/api/mode2-info");
+      const res = await fetch("/secessao/api/mode2-info");
       const data = await res.json();
       setYear(data.year);
 
@@ -297,7 +297,7 @@ function CountryMode() {
   const submitGuess = useCallback(async () => {
     if (gameOver || !current.trim() || loading) return;
     setLoading(true);
-    const res = await fetch("/independenciale/api/mode2-guess", {
+    const res = await fetch("/secessao/api/mode2-guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guess: current.trim() }),
@@ -320,7 +320,7 @@ function CountryMode() {
       setMessage(`Isso! Era ${data.revealedCountry}.`);
     } else if (newGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
-      const revealRes = await fetch("/independenciale/api/reveal?mode=country");
+      const revealRes = await fetch("/secessao/api/reveal?mode=country");
       const revealData = await revealRes.json();
       setMessage(`Não foi dessa vez. Era ${revealData.country}.`);
     }
