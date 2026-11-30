@@ -78,7 +78,7 @@ export default function Secessao() {
 
       {/* Footer */}
       <footer className="pt-6 text-center text-slate-500 text-xs">
-        Meridiano Independênciale · Desafio Diário
+        Meridiano Secessão · Desafio Diário
       </footer>
 
     </div>
