@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import BandeiraleTitle from "./BandeiraleTitle";
+import LabaroTitle from "./BandeiraleTitle";
 import { FLAGS_DATA } from "./data";
 import {
   ArrowLeft,
@@ -28,7 +28,7 @@ function todayKeyBandeirale() {
   return `bandeirale-${formatter.format(now)}`;
 }
 
-export default function Bandeirale() {
+export default function Labaro() {
   const [flagFile, setFlagFile] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
   const [region, setRegion] = useState("");
@@ -40,7 +40,7 @@ export default function Bandeirale() {
 
   useEffect(() => {
     async function loadFlag() {
-      const res = await fetch("/bandeirale/api/flag-info");
+      const res = await fetch("/labaro/api/flag-info");
       const data = await res.json();
       setFlagFile(data.flagFile);
       setRegion(data.region);
@@ -74,7 +74,7 @@ export default function Bandeirale() {
     if (gameOver || !current.trim() || loading) return;
 
     setLoading(true);
-    const res = await fetch("/bandeirale/api/guess", {
+    const res = await fetch("/labaro/api/guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guess: current.trim() }),
@@ -99,7 +99,7 @@ export default function Bandeirale() {
       );
     } else if (newGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
-      const revealRes = await fetch("/bandeirale/api/reveal");
+      const revealRes = await fetch("/labaro/api/reveal");
       const revealData = await revealRes.json();
       setMessage(
         `Não foi dessa vez. Era ${revealData.name} (${revealData.period}).`,
@@ -142,7 +142,7 @@ export default function Bandeirale() {
 
         {/* Card Principal Neobrutalista */}
         <div className="w-full bg-[#f6f0e8] border-4 border-slate-950 rounded-3xl p-5 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] flex flex-col items-center gap-6 text-slate-950">
-          <BandeiraleTitle />
+          <LabaroTitle />
           <p className="text-slate-800 font-bold text-sm text-center -mt-2">
             A qual entidade ou país histórico pertence esta bandeira?
           </p>
@@ -296,7 +296,7 @@ export default function Bandeirale() {
 
       {/* Footer */}
       <footer className="pt-6 text-center text-slate-500 text-xs">
-        Meridiano Bandeirale · Desafio Diário
+        Meridiano Lábaro · Desafio Diário
       </footer>
     </div>
   );
