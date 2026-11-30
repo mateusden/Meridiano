@@ -10,16 +10,18 @@ Um hub de jogos diários de geografia, idiomas e história, inspirado em jogos c
 
 ## 🎮 Jogos disponíveis
 
-- **Globale** 🌍 — Adivinhe o país do dia, letra por letra. *(Tema: Azul-Céu)*
-- **Idiomale** 🗣️ — Adivinhe o país pela frase no idioma local. *(Tema: Verde-Esmeralda)*
-- **Conflitale** ⚔️ — Adivinhe o ano de início de um conflito histórico. *(Tema: Laranja)*
-- **Bandeirale** 🚩 — Adivinhe o país ou entidade histórica pela bandeira. *(Tema: Rosa)*
+- **Topônimo** 🌍 — Adivinhe o país do dia, letra por letra.
+- **Fonema** 🗣️ — Adivinhe o país pela frase no idioma local.
+- **Contenda** ⚔️ — Adivinhe o ano de início de um conflito histórico.
+- **Lábaro** 🚩 — Adivinhe o país ou entidade histórica pela bandeira.
+- **Confim** 🗺️ — Descubra o país pela lista de vizinhos.
+- **Secessão** 📜 — Adivinhe o ano ou o país da independência.
 
 ## 🎨 Design & Interface
 
 A interface foi projetada no estilo **Neobrutalista Pop**, combinando:
 - Cores pastel vibrantes e temáticas para cada modalidade.
-- Bordas pretas marcadas (`border-slate-950`), sombras sólidas táticas e cantos arredondados.
+- Bordas pretas marcadas (`border-slate-950`), sombras sólidas e cantos arredondados.
 - Molduras escuras (`bg-slate-950`) de alto contraste para exibição precisa de bandeiras com faixas claras.
 - Micro-interações e autocompletar dinâmico.
 
@@ -33,13 +35,8 @@ A interface foi projetada no estilo **Neobrutalista Pop**, combinando:
 ## 🚀 Rodando localmente
 
 ```bash
-# Clone o repositório
 git clone https://github.com/mateusden/meridiano.git
-
-# Instale as dependências
 npm install
-
-# Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
@@ -53,4 +50,4 @@ O horário de troca do desafio diário é sincronizado com o fuso horário de Br
 
 ## 📜 Créditos e Licenças
 
-As bandeiras usadas no Bandeirale são provenientes do **Wikimedia Commons**, sob licenças Creative Commons ou domínio público. Créditos de atribuição, quando exigidos pela licença, estão documentados como comentários dentro de cada arquivo `.svg` em `public/flags/`.
+As bandeiras usadas no Lábaro são provenientes do **Wikimedia Commons**, sob licenças Creative Commons ou domínio público. Créditos de atribuição, quando exigidos pela licença, estão documentados como comentários dentro de cada arquivo `.svg` em `public/flags/`.
