@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X, Send, Sparkles } from "lucide-react";
-import VizinhaleTitle from "./VizinhaleTitle";
+import ConfimTitle from "./VizinhaleTitle";
 import { VIZINHALE_DATA } from "./data";
 
 const MAX_GUESSES = 6;
@@ -21,7 +21,7 @@ function todayKeyVizinhale() {
 const norm = (s) =>
   s.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
-export default function Vizinhale() {
+export default function Confim() {
   const [neighbors, setNeighbors] = useState(null);
   const [showDropdown, setShowDropdown] = useState(false);
   const [current, setCurrent] = useState("");
@@ -32,7 +32,7 @@ export default function Vizinhale() {
 
   useEffect(() => {
     async function load() {
-      const res = await fetch("/vizinhale/api/neighbor-info");
+      const res = await fetch("/confim/api/neighbor-info");
       const data = await res.json();
       setNeighbors(data.neighbors);
 
@@ -71,7 +71,7 @@ export default function Vizinhale() {
     }
 
     setLoading(true);
-    const res = await fetch("/vizinhale/api/guess", {
+    const res = await fetch("/confim/api/guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guess: current.trim() }),
@@ -95,7 +95,7 @@ export default function Vizinhale() {
       setMessage(`Mandou bem! Era ${data.revealedSecret}.`);
     } else if (newGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
-      const revealRes = await fetch("/vizinhale/api/reveal");
+      const revealRes = await fetch("/confim/api/reveal");
       const revealData = await revealRes.json();
       setMessage(`Não foi dessa vez. Era ${revealData.secret}.`);
     }
@@ -133,7 +133,7 @@ export default function Vizinhale() {
         </div>
 
         <div className="w-full bg-[#f6f0e8] border-4 border-slate-950 rounded-3xl p-5 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] flex flex-col items-center gap-6 text-slate-950">
-          <VizinhaleTitle />
+          <ConfimTitle />
           <p className="text-slate-800 font-bold text-sm text-center -mt-2">
             Que país faz fronteira com todos estes?
           </p>
@@ -264,7 +264,7 @@ export default function Vizinhale() {
       </div>
 
       <footer className="pt-6 text-center text-slate-500 text-xs">
-        Meridiano Vizinhale · Desafio Diário
+        Meridiano Confim · Desafio Diário
       </footer>
     </div>
   );
