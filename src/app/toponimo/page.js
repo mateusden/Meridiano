@@ -4,12 +4,12 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Send, Sparkles } from "lucide-react";
 import { todayKey } from "./utils";
-import GlobaleTitle from "./GlobaleTitle";
+import ToponimoTitle from "./GlobaleTitle";
 import Keyboard from "./keyboard";
 
 const MAX_GUESSES = 6;
 
-export default function Home() {
+export default function Toponimo() {
   const [secretLength, setSecretLength] = useState(null);
   const [wordBreaks, setWordBreaks] = useState([]);
   const [rawSecret, setRawSecret] = useState("");
@@ -23,7 +23,7 @@ export default function Home() {
   // Busca as infos do dia no servidor
   useEffect(() => {
     async function loadWordInfo() {
-      const res = await fetch("/globale/api/word-info");
+      const res = await fetch("/toponimo/api/word-info");
       const data = await res.json();
       setSecretLength(data.length);
       setWordBreaks(data.wordBreaks);
@@ -69,7 +69,7 @@ export default function Home() {
     }
 
     setLoading(true);
-    const res = await fetch("/globale/api/guess", {
+    const res = await fetch("/toponimo/api/guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guess: current }),
@@ -116,7 +116,7 @@ export default function Home() {
       );
     } else if (newGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
-      const revealRes = await fetch("/globale/api/reveal");
+      const revealRes = await fetch("/toponimo/api/reveal");
       const revealData = await revealRes.json();
       setRawSecret(revealData.secret);
       setTimeout(
@@ -184,7 +184,7 @@ export default function Home() {
         {/* Card Neobrutalista do Jogo */}
         <div className="w-full bg-[#f6f0e8] border-4 border-slate-950 rounded-3xl p-5 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] flex flex-col items-center gap-6 text-slate-950">
           
-          <GlobaleTitle />
+          <ToponimoTitle />
 
           {/* Grade de Palavras / Tabuleiro */}
           <div className="w-full overflow-x-auto py-2">
@@ -274,7 +274,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="pt-6 text-center text-slate-500 text-xs">
-        Meridiano Globale · Desafio Diário
+        Meridiano Topônimo · Desafio Diário
       </footer>
 
     </div>
