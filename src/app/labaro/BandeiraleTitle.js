@@ -1,16 +1,12 @@
 import { Flag } from "lucide-react";
 
-export default function BandeiraleTitle() {
+export default function LabaroTitle() {
   return (
-    <h1
-      className="flex items-center justify-center text-4xl sm:text-5xl font-black tracking-tight text-slate-950 select-none my-1"
-      style={{ fontFamily: "var(--font-title)" }}
-    >
-      <span>BANDEIRA</span>
-      <span className="inline-flex items-center justify-center mx-1 p-1 sm:p-1.5 bg-rose-400 rounded-xl border-3 border-slate-950 shadow-[2.5px_2.5px_0px_0px_#000] text-slate-950 hover:-rotate-6 transition-transform">
+    <h1 className="flex items-center justify-center gap-3 text-4xl sm:text-5xl font-black tracking-tight text-slate-950 select-none my-1" style={{ fontFamily: "var(--font-title)" }}>
+      <span className="inline-flex items-center justify-center p-2 bg-amber-400 rounded-xl border-3 border-slate-950 shadow-[2.5px_2.5px_0px_0px_#000]">
         <Flag className="w-7 h-7 sm:w-9 sm:h-9" strokeWidth={2.8} />
       </span>
-      <span>LE</span>
+      <span>LÁBARO</span>
     </h1>
   );
 }
