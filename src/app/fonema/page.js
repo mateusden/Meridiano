@@ -1,6 +1,6 @@
 "use client";
 
-import FonemaTitle from "./IdiomaleTitle";
+import FonemaTitle from "./FonemaTitle";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X, ArrowUp, ArrowDown, Equal, Send, Sparkles } from "lucide-react";
@@ -8,7 +8,7 @@ import { COUNTRIES_DATA } from "./data";
 
 const MAX_GUESSES = 6;
 
-function todayKeyIdiomale() {
+function todayKeyFonema() {
   const now = new Date();
   const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Sao_Paulo",
@@ -34,7 +34,7 @@ export default function Fonema() {
       const data = await res.json();
       setPhrase(data.phrase);
 
-      const saved = localStorage.getItem(todayKeyIdiomale());
+      const saved = localStorage.getItem(todayKeyFonema());
       if (saved) {
         const parsed = JSON.parse(saved);
         setGuesses(parsed.guesses);
@@ -48,7 +48,7 @@ export default function Fonema() {
   useEffect(() => {
     if (guesses.length === 0) return;
     localStorage.setItem(
-      todayKeyIdiomale(),
+      todayKeyFonema(),
       JSON.stringify({ guesses, gameOver, message }),
     );
   }, [guesses, gameOver, message]);
