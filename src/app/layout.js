@@ -1,6 +1,7 @@
 import { Google_Sans_Flex, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import { Analytics } from "@vercel/analytics/next";
 
 const googleSansFlex = Google_Sans_Flex({
   subsets: ["latin"],
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
       <body className={`${googleSansFlex.className} ${titleFont.variable}`}>
         <Navbar />
         {children}
+        <Analytics />
       </body>
     </html>
   );
